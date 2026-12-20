@@ -1,0 +1,13 @@
+# Fichiers volumineux et caches
+hf_cache/
+models/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.npy
+*.index
+
+# Données générées et logs
+logs/*.jsonl
+data/processed/
+data/raw/

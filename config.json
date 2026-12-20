@@ -1,0 +1,7 @@
+{
+  "llm_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "embed_model": "BAAI/bge-m3",
+  "rerank_model": "Qwen/Qwen3-Reranker-0.6B",
+  "base_url": "https://integrate.api.nvidia.com/v1",
+  "corpus_commit": "63f77e915d50c9a189b0a6432304a7fc226fb73f"
+}

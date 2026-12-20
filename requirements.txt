@@ -1,0 +1,18 @@
+# Pipeline RAG
+openai>=1.0
+faiss-cpu
+rank-bm25
+sentence-transformers>=5.0  # installe aussi torch (BGE-M3 et reranker Qwen ; GPU conseillé)
+transformers>=4.51          # nécessaire pour Qwen3-Reranker
+numpy
+pandas
+requests
+ftfy
+matplotlib                 # graphiques de l'évaluation
+tzdata                     # fuseau horaire (Windows)
+
+# Interface
+streamlit
+
+# Tests
+pytest

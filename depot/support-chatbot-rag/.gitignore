@@ -1,0 +1,26 @@
+# Environnement
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+config.json
+*.key
+
+# Données et fichiers générés (reconstruits par les scripts, trop lourds pour Git)
+data/raw/*
+data/processed/*
+logs/*
+models/*
+eval/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!logs/.gitkeep
+!models/.gitkeep
+*.pkl
+*.npy
+*.index
