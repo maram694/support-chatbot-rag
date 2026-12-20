@@ -1,13 +1,13 @@
-# Fichiers volumineux et caches
+# Fichiers volumineux temporaires ou locaux
 hf_cache/
 models/
 .pytest_cache/
 __pycache__/
 *.pyc
 *.npy
-*.index
 
-# Données générées et logs
+# Logs de session
 logs/*.jsonl
-data/processed/
-data/raw/
+
+# NE PAS exclure l'index FAISS et les chunks préparés car Streamlit en a besoin !
+# (On s'assure qu'ils sont inclus dans le dépôt distant)
