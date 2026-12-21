@@ -201,12 +201,12 @@ def tableau_recherche(res, tracer=True):
 # 4. GESTION DE L'INCERTITUDE
 # ======================================================================
 def niveau_actuel(r):
-    """Niveau de confiance recalculé à partir de la note et des seuils actuels."""
-    if r["confiance"] in ("clarification", "hors_sujet"):
-        return r["confiance"]
-    if r["note"] is None:
+    """Ce que le chatbot a réellement fait pour cette question (et non ce que la note seule laisserait
+    prévoir) : le pipeline peut escalader malgré une bonne note (refus du LLM, réponse sans source).
+    Après un changement des seuils, relancez l'évaluation avec recommencer=True."""
+    if r.get("erreur"):
         return "erreur"
-    return niveau_confiance(r["note"])
+    return r["confiance"]
 
 
 # Comportement attendu pour chaque groupe de questions (niveaux acceptés)
@@ -231,8 +231,9 @@ def tableau_incertitude(res, jeu):
             continue
         niveaux = [niveau_actuel(r) for r in rs]
         part = lambda cond: round(100 * sum(cond(n) for n in niveaux) / len(niveaux))
-        refus_llm = sum("Je ne trouve pas" in r["reponse"] for r in rs if r["sources"] == [] and r["note"] is not None
-                        and niveau_actuel(r) in ("haute", "moyenne"))
+        # escalade alors que la note suffisait : le LLM n'a pas trouvé ou n'a cité aucune source
+        refus_llm = sum(r["confiance"] == "basse" and r["note"] is not None
+                        and niveau_confiance(r["note"]) != "basse" for r in rs)
         lignes.append({"groupe": groupe, "questions": len(rs),
                        "haute (%)": part(lambda n: n == "haute"), "moyenne (%)": part(lambda n: n == "moyenne"),
                        "basse (%)": part(lambda n: n == "basse"), "clarification (%)": part(lambda n: n == "clarification"),
