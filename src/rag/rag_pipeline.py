@@ -111,6 +111,14 @@ def repondre(M, question, historique=None, session=None, afficher=False, journal
                     # vraie réponse mais sans numéro de source : une seule relance avec rappel
                     reponse = generer_reponse(M, question + RAPPEL_CITATION, requete, blocs)
 
+                if not sources_citees(reponse) and len(utiles) < len(passages):
+                    # contexte élargi : le LLM n'a rien pu citer avec les passages les plus proches, on lui donne les 5
+                    utiles = passages
+                    blocs, pages = construire_contexte([M["chunks"][i] for i, _ in utiles])
+                    reponse = generer_reponse(M, question, requete, blocs)
+                    if not sources_citees(reponse) and not est_refus(reponse):
+                        reponse = generer_reponse(M, question + RAPPEL_CITATION, requete, blocs)
+
                 if not sources_citees(reponse):
                     # refus du LLM ou réponse sans citation : rien de vérifiable
                     if r["hors_sujet_corrige"]:

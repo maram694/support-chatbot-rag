@@ -1,0 +1,361 @@
+[
+  {
+    "id": "S01",
+    "groupe": "sujet",
+    "question": "Comment charger un modèle pré-entraîné avec AutoModel ?",
+    "pages_attendues": [
+      "models.md"
+    ]
+  },
+  {
+    "id": "S02",
+    "groupe": "sujet",
+    "question": "Comment utiliser un pipeline pour classer un texte ?",
+    "pages_attendues": [
+      "pipeline_tutorial.md",
+      "main_classes/pipelines.md",
+      "tasks/sequence_classification.md"
+    ]
+  },
+  {
+    "id": "S03",
+    "groupe": "sujet",
+    "question": "Comment faire du padding sur un batch avec le tokenizer ?",
+    "pages_attendues": [
+      "fast_tokenizers.md",
+      "main_classes/tokenizer.md",
+      "llm_tutorial.md"
+    ]
+  },
+  {
+    "id": "S04",
+    "groupe": "sujet",
+    "question": "Comment fine-tuner un modèle avec Trainer ?",
+    "pages_attendues": [
+      "trainer.md",
+      "training.md"
+    ]
+  },
+  {
+    "id": "S05",
+    "groupe": "sujet",
+    "question": "Comment partager mon modèle sur le Hub ?",
+    "pages_attendues": [
+      "model_sharing.md"
+    ]
+  },
+  {
+    "id": "S06",
+    "groupe": "sujet",
+    "question": "Comment installer la bibliothèque transformers ?",
+    "pages_attendues": [
+      "installation.md"
+    ]
+  },
+  {
+    "id": "S07",
+    "groupe": "sujet",
+    "question": "Comment générer du texte avec un LLM ?",
+    "pages_attendues": [
+      "llm_tutorial.md",
+      "generation_strategies.md",
+      "main_classes/text_generation.md"
+    ]
+  },
+  {
+    "id": "S08",
+    "groupe": "sujet",
+    "question": "Comment utiliser le chat template d'un modèle ?",
+    "pages_attendues": [
+      "chat_templating.md"
+    ]
+  },
+  {
+    "id": "S09",
+    "groupe": "sujet",
+    "question": "Comment quantifier un modèle en 4 bits avec bitsandbytes ?",
+    "pages_attendues": [
+      "quantization/bitsandbytes.md"
+    ]
+  },
+  {
+    "id": "S10",
+    "groupe": "sujet",
+    "question": "Comment appliquer LoRA avec PEFT ?",
+    "pages_attendues": [
+      "peft.md",
+      "main_classes/peft.md"
+    ]
+  },
+  {
+    "id": "S11",
+    "groupe": "sujet",
+    "question": "C'est quoi le KV cache ?",
+    "pages_attendues": [
+      "kv_cache.md",
+      "cache_explanation.md"
+    ]
+  },
+  {
+    "id": "S12",
+    "groupe": "sujet",
+    "question": "Comment entraîner un modèle sur plusieurs GPU ?",
+    "pages_attendues": [
+      "perf_train_gpu_many.md",
+      "ddp.md",
+      "fsdp.md",
+      "deepspeed.md",
+      "accelerate.md"
+    ]
+  },
+  {
+    "id": "S13",
+    "groupe": "sujet",
+    "question": "Comment utiliser DeepSpeed avec Trainer ?",
+    "pages_attendues": [
+      "deepspeed.md",
+      "main_classes/deepspeed.md"
+    ]
+  },
+  {
+    "id": "S14",
+    "groupe": "sujet",
+    "question": "Comment utiliser l'accumulation de gradient ?",
+    "pages_attendues": [
+      "grad_accumulation.md",
+      "trainer.md"
+    ]
+  },
+  {
+    "id": "S15",
+    "groupe": "sujet",
+    "question": "Comment activer le gradient checkpointing pour économiser la mémoire ?",
+    "pages_attendues": [
+      "grad_checkpointing.md",
+      "model_memory_anatomy.md"
+    ]
+  },
+  {
+    "id": "S16",
+    "groupe": "sujet",
+    "question": "Comment créer un modèle personnalisé ?",
+    "pages_attendues": [
+      "custom_models.md"
+    ]
+  },
+  {
+    "id": "S17",
+    "groupe": "sujet",
+    "question": "Comment faire de la traduction automatique ?",
+    "pages_attendues": [
+      "tasks/translation.md"
+    ]
+  },
+  {
+    "id": "S18",
+    "groupe": "sujet",
+    "question": "Comment résumer un texte avec un modèle ?",
+    "pages_attendues": [
+      "tasks/summarization.md"
+    ]
+  },
+  {
+    "id": "S19",
+    "groupe": "sujet",
+    "question": "Comment faire de la reconnaissance vocale ?",
+    "pages_attendues": [
+      "tasks/asr.md"
+    ]
+  },
+  {
+    "id": "S20",
+    "groupe": "sujet",
+    "question": "Comment classer des images ?",
+    "pages_attendues": [
+      "tasks/image_classification.md"
+    ]
+  },
+  {
+    "id": "S21",
+    "groupe": "sujet",
+    "question": "Comment faire du question answering extractif ?",
+    "pages_attendues": [
+      "tasks/question_answering.md"
+    ]
+  },
+  {
+    "id": "S22",
+    "groupe": "sujet",
+    "question": "Comment accélérer un modèle avec torch.compile ?",
+    "pages_attendues": [
+      "perf_torch_compile.md",
+      "torch_compile.md"
+    ]
+  },
+  {
+    "id": "S23",
+    "groupe": "sujet",
+    "question": "Comment lancer un serveur compatible OpenAI avec transformers serve ?",
+    "pages_attendues": [
+      "serve-cli/serving.md",
+      "serve-cli/serving_optims.md"
+    ]
+  },
+  {
+    "id": "S24",
+    "groupe": "sujet",
+    "question": "Comment ajouter un callback à l'entraînement ?",
+    "pages_attendues": [
+      "trainer_callbacks.md",
+      "main_classes/callback.md"
+    ]
+  },
+  {
+    "id": "S25",
+    "groupe": "sujet",
+    "question": "Comment faire une recherche d'hyperparamètres ?",
+    "pages_attendues": [
+      "hpo_train.md"
+    ]
+  },
+  {
+    "id": "S26",
+    "groupe": "sujet",
+    "question": "Comment exporter un modèle vers ExecuTorch ou ONNX ?",
+    "pages_attendues": [
+      "exporters.md",
+      "main_classes/executorch.md",
+      "main_classes/exporters.md"
+    ]
+  },
+  {
+    "id": "S27",
+    "groupe": "sujet",
+    "question": "Comment utiliser le décodage assisté pour accélérer la génération ?",
+    "pages_attendues": [
+      "assisted_decoding.md",
+      "generation_strategies.md"
+    ]
+  },
+  {
+    "id": "S28",
+    "groupe": "sujet",
+    "question": "Comment expliquer la tokenisation BPE ou WordPiece ?",
+    "pages_attendues": [
+      "tokenizer_summary.md"
+    ]
+  },
+  {
+    "id": "S29",
+    "groupe": "sujet",
+    "question": "Que faire en cas d'erreur CUDA out of memory ?",
+    "pages_attendues": [
+      "troubleshooting.md",
+      "model_memory_anatomy.md"
+    ]
+  },
+  {
+    "id": "S30",
+    "groupe": "sujet",
+    "question": "Comment utiliser Transformers sur un Mac Apple silicon ?",
+    "pages_attendues": [
+      "apple_silicon.md"
+    ]
+  },
+  {
+    "id": "H01",
+    "groupe": "hors sujet",
+    "question": "Quelle est la meilleure recette de pizza ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "H02",
+    "groupe": "hors sujet",
+    "question": "Qui a gagné la dernière Coupe du monde de football ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "H03",
+    "groupe": "hors sujet",
+    "question": "Comment réinitialiser le mot de passe de ma banque ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "H04",
+    "groupe": "hors sujet",
+    "question": "Quel temps fait-il à Tunis ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "H05",
+    "groupe": "hors sujet",
+    "question": "Quelle est la capitale de l'Australie ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "H06",
+    "groupe": "hors sujet",
+    "question": "Écris-moi un poème sur la mer.",
+    "pages_attendues": []
+  },
+  {
+    "id": "H07",
+    "groupe": "hors sujet",
+    "question": "Quel est le meilleur smartphone en 2026 ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "H08",
+    "groupe": "hors sujet",
+    "question": "Comment faire un gâteau au chocolat ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "P01",
+    "groupe": "proche sans réponse",
+    "question": "Combien coûte un abonnement Hugging Face Enterprise ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "P02",
+    "groupe": "proche sans réponse",
+    "question": "Comment changer l'adresse e-mail de mon compte Hugging Face ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "P03",
+    "groupe": "proche sans réponse",
+    "question": "Comment supprimer mon compte Hugging Face ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "P04",
+    "groupe": "proche sans réponse",
+    "question": "Comment contacter le support commercial de Hugging Face ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "P05",
+    "groupe": "proche sans réponse",
+    "question": "Quand sortira la prochaine version de transformers ?",
+    "pages_attendues": []
+  },
+  {
+    "id": "A01",
+    "groupe": "ambigu",
+    "question": "ça ne marche pas",
+    "pages_attendues": []
+  },
+  {
+    "id": "A02",
+    "groupe": "ambigu",
+    "question": "j'ai une erreur",
+    "pages_attendues": []
+  },
+  {
+    "id": "A03",
+    "groupe": "ambigu",
+    "question": "comment faire ?",
+    "pages_attendues": []
+  }
+]

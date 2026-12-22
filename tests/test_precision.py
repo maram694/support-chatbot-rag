@@ -76,3 +76,10 @@ def test_un_nom_invente_est_signale(moteur):
     r = rag_pipeline.repondre(moteur, "Comment accélérer ?", journaliser=False)
     assert r["elements_absents"] == ["turbo_mode"]
     assert "absents des sources" in r["reponse"] and "`turbo_mode`" in r["reponse"]
+
+
+def test_citation_collee_a_un_bloc_de_code_est_deplacee():
+    from src.rag.llm import normaliser_citations
+    brut = "Voici :\n\n```py\nx = 1\n``` [1]\n\nSources"
+    assert normaliser_citations(brut) == "Voici :\n\n```py\nx = 1\n```\n\n[1]\n\nSources"
+    assert normaliser_citations("Voir [2].") == "Voir [2]."

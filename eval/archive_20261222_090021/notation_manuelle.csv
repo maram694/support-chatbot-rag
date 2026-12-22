@@ -1,0 +1,73 @@
+﻿id,question,reponse,sources,exactitude_0_2,clarte_0_2,commentaire
+S01,Comment charger un modèle pré-entraîné avec AutoModel ?,"Pour charger un modèle pré-entraîné avec AutoModel, appelez la méthode `from_pretrained` en spécifiant le nom du modèle ou le chemin vers les poids et la configuration. Le modèle est automatiquement sélectionné en fonction du type de tâche et du fichier de configuration. [1]
+
+Exemple :
+```py
+from transformers import AutoModel
+
+model = AutoModel.from_pretrained(""meta-llama/Llama-2-7b-hf"")
+``` [1]
+
+⚠️ Éléments absents des sources (à vérifier) : `AutoModel.from_pretrained`",[1] models.md,2.0,2.0,Réponse techniquement correcte et claire. Exemple pertinent.
+S02,Comment utiliser un pipeline pour classer un texte ?,"Pour utiliser un pipeline afin de classifier un texte, instanciez le pipeline avec la tâche ""text-classification"" et passez le texte en entrée. Vous pouvez ignorer la tâche si le modèle du hub la définit déjà. Ensuite, appelez le pipeline avec le texte ou une liste de textes. Le résultat contient les labels et scores de classification. Si vous voulez utiliser un modèle spécifique, indiquez son nom lors de l'instanciation. Pour itérer sur un dataset complet, utilisez directement l'objet dataset sans avoir à gérer le batching vous-même. [3]",[3] main_classes/pipelines.md,2.0,2.0,Réponse complète et techniquement correcte.
+S03,Comment faire du padding sur un batch avec le tokenizer ?,"Pour appliquer du padding sur un batch, utilisez `padding=True` dans l'appel du tokenizer. Cela va aligner toutes les séquences sur la longueur maximale du batch. Si vous voulez une taille fixe, indiquez `max_length`. Les positions de padding sont marquées `0` dans le masque d'attention. [1]",[1] fast_tokenizers.md,2.0,2.0,Padding et masque d'attention correctement expliqués.
+S04,Comment fine-tuner un modèle avec Trainer ?,"Pour fine-tuner un modèle avec `Trainer`, suivez ces trois étapes :
+
+1. Définissez les hyperparamètres d'entraînement dans `TrainingArguments` ou `Seq2SeqTrainingArguments`. Le paramètre requis est `output_dir`.
+2. Instanciez la classe `Trainer` (ou `Seq2SeqTrainer` pour les modèles séquence-séquence) en passant le modèle, les arguments d'entraînement, les datasets, le tokenizer et le data collator.
+3. Appelez la méthode `train()` pour entraîner le modèle.
+
+Une fois l'entraînement terminé, utilisez `push_to_hub()` pour partager le modèle sur la Hub. [1][2][3][4][5]",[1] tasks/translation.md ; [2] tasks/masked_language_modeling.md ; [3] tasks/question_answering.md ; [4] tasks/image_classification.md ; [5] tasks/summarization.md,1.0,2.0,"Réponse plausible, mais les pages récupérées ne correspondent pas aux pages attendues."
+S05,Comment partager mon modèle sur le Hub ?,"Pour partager un modèle sur le Hub, vous devez d'abord vous connecter via la ligne de commande avec `hf auth login` ou via un notebook avec `notebook_login()`. Ensuite, vous pouvez appeler `push_to_hub` directement sur votre modèle, par exemple `model.push_to_hub(""my-awesome-model"")`. Les fichiers du modèle apparaîtront ensuite dans la section **Files** du repository créé sur votre profil. [1]",[1] model_sharing.md,2.0,2.0,Procédure de connexion et de partage sur le Hub cohérente.
+S06,Comment installer la bibliothèque transformers ?,"Pour installer la bibliothèque Transformers, utilisez la commande `uv pip install ""transformers[torch]""` pour inclure PyTorch, ou `uv pip install transformers` pour une installation de base. Si vous avez besoin de PyTorch pour le CPU, utilisez `uv pip install torch --index-url https://download.pytorch.org/whl/cpu` suivi de `uv pip install transformers`. Pour les GPU NVIDIA, assurez-vous d'abord que les pilotes CUDA sont installés et exécutez `nvidia-smi` pour vérifier la détection, puis installez avec `uv pip install ""transformers[torch]""`. Sur les appareils NVIDIA Spark (ARM64), installez PyTorch depuis l'index PyPI de NVIDIA avant d'installer Transformers. Pour une installation à partir des sources, utilisez `uv pip install git+https://github.com/huggingface/transformers`. Enfin, via conda, exécutez `conda install conda-forge::transformers`. [1]",[1] installation.md,1.0,2.0,"Commandes d'installation pertinentes, certaines instructions spécifiques à vérifier."
+S07,Comment générer du texte avec un LLM ?,"Pour générer du texte avec un LLM, utilisez la méthode `generate` disponible dans Transformers. Voici la procédure :
+
+1. Installez `bitsandbytes` pour quantifier les grands modèles et réduire la mémoire.
+2. Chargez le modèle avec `from_pretrained` en utilisant `device_map=""auto""` et `quantization_config` pour le chargement en 4-bits.
+3. Tokenisez l'entrée en définissant `padding_side=""left""` (car le LLM ne continue pas depuis les tokens de padding), et passez une liste de strings pour traiter plusieurs prompts simultanément.
+4. Appelez la méthode `generate` sur le modèle avec les ids d'entrée et le masque d'attention.
+
+Le code suivant illustre ces étapes [1] :
+
+```py
+from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
+
+quantization_config = BitsAndBytesConfig(load_in_4bit=True)
+model = AutoModelForCausalLM.from_pretrained(""mistralai/Mistral-7B-v0.1"", device_map=""auto"", quantization_config=quantization_config)
+
+tokenizer = AutoTokenizer.from_pretrained(""mistralai/Mistral-7B-v0.1"", padding_side=""left"")
+model_inputs = tokenizer([""A list of colors: red, blue""], return_tensors=""pt"").to(model.device)
+generated_ids = model.generate(**model_inputs)
+```
+
+⚠️ Éléments absents des sources (à vérifier) : `generated_ids`, `model.generate`",[1] llm_tutorial.md,1.0,2.0,Génération correcte dans l'ensemble. Justification du padding à gauche imprécise.
+S08,Comment utiliser le chat template d'un modèle ?,"Pour utiliser le chat template d'un modèle, appelez la méthode `apply_chat_template` avec une liste de dictionnaires contenant les clés `role` et `content`. Définissez `add_generation_prompt=False` lors de l'entraînement. Le template ajoute automatiquement les balises de rôle (ex: `<|user|>`, `<|assistant|>`) et peut inclure des tokens de fin de séquence. [1]",[1] chat_templating.md,2.0,2.0,Utilisation de apply_chat_template correctement expliquée.
+S09,Comment quantifier un modèle en 4 bits avec bitsandbytes ?,"Pour quantifier un modèle en 4 bits avec bitsandbytes, on utilise la classe `BitsAndBytesConfig` avec `load_in_4bit=True`. On peut ensuite charger le modèle avec `from_pretrained` en passant `device_map=""auto""` et `quantization_config=quantization_config`. Si nécessaire, on peut ajuster le type de données avec le paramètre `dtype`. [1][2][4]",[1] intel_gaudi.md ; [2] model_doc/florence2.md ; [4] quantization/bitsandbytes.md,2.0,2.0,Configuration bitsandbytes en 4 bits cohérente.
+S10,Comment appliquer LoRA avec PEFT ?,"Pour appliquer LoRA avec PEFT, on configure un `LoraConfig` et on l'attache au modèle via `add_adapter` ou `get_peft_model`. Voici la procédure :
+
+1. Installez PEFT : `pip install -U peft`.
+2. Créez un `LoraConfig` en spécifiant `r`, `lora_alpha`, `target_modules` et `task_type`.
+3. Appliquez la configuration au modèle :
+   - Via `model.add_adapter(lora_config, adapter_name=""my_adapter"")` pour ajouter un adaptateur.
+   - Ou via `model = get_peft_model(model, config)` pour envelopper le modèle.
+4. Lancez l'entraînement : seuls les poids de l'adaptateur sont entraînés, les poids de base restent figés.
+
+Source [1] et [2]",[1] quantization/finetune.md ; [2] how_to_hack_models.md,1.0,2.0,"Méthodes LoRA pertinentes, intégration et sources à vérifier."
+S11,C'est quoi le KV cache ?,"Le KV cache stocke les clés et valeurs calculées lors de la génération autoregressive pour éviter de recomputer les scores d'attention à chaque token. Il concatène les paires clé-valeur actuelles avec celles du passé, permettant au modèle d'être conscient du contexte précédent tout en générant de nouveaux tokens. L'utilisation du cache entraîne une vitesse significative, surtout sur des séquences longues, bien que le résultat puisse varier légèrement en raison des kernels de multiplication matricielle. [1][3]",[1] cache_explanation.md ; [3] llm_tutorial_optimization.md,1.0,2.0,Explication du KV cache correcte dans l'ensemble. Dernière affirmation à vérifier.
+S12,Comment entraîner un modèle sur plusieurs GPU ?,"⚠️ Confiance moyenne : vérifiez ces informations dans les sources.
+
+On peut entraîner un modèle sur plusieurs GPU via la parallélisme de données (Data parallelism) avec DistributedDataParallel (DDP) ou via FSDP2. Voici les méthodes décrites :
+
+**DistributedDataParallel (DDP) [4] :**
+1. Le processus principal réplique le modèle depuis le GPU par défaut (GPU 0) vers chaque GPU.
+2. Chaque GPU traite un mini-batch de données.
+3. Les gradients locaux sont moyennés pendant l'opération `backward`.
+
+**FSDP2 [5] :**
+1. Créer un `DistributedConfig` avec `fsdp_size` (nombre de GPUs) et le passer à `from_pretrained`.
+2. Lancer le script avec `torchrun --nproc-per-node 4 train.py`.
+
+Sources : [4], [5]",[4] perf_train_gpu_many.md ; [5] fsdp.md,1.0,1.0,"Explication DDP et FSDP2 à vérifier, notamment DistributedConfig."
+S13,Comment utiliser DeepSpeed avec Trainer ?,"DeepSpeed s'utilise avec `Trainer` via l'argument `TrainingArguments#deepspeed`, qui accepte un fichier de configuration JSON DeepSpeed. On peut aussi utiliser un fichier de configuration Accelerate à la place de `TrainingArguments`. Pour cela, on passe le chemin du fichier de configuration à l'argument `deepspeed` de `TrainingArguments`. [1]",[1] deepspeed.md,1.0,2.0,"Configuration DeepSpeed pertinente, confusion possible avec Accelerate."
+S14,Comment utiliser l'accumulation de gradient ?,"Pour utiliser l'accumulation de gradient, définissez `per_device_train_batch_size` et `gradient_accumulation_steps` dans `TrainingArguments`. Les gradients s'accumulent sur `gradient_accumulation_steps` mini-batches avant la mise à jour des poids, simulant un batch effectif plus grand. Utilisez cette technique uniquement lorsque un batch plus grand ne tient pas en mémoire GPU. [1]",[1] grad_accumulation.md,1.0,2.0,"Principe correct, mais restriction sur les cas d'utilisation trop catégorique."
+S15,Comment activer le gradient checkpointing pour économiser la mémoire ?,"Pour activer le gradient checkpointing et économiser la mémoire, définissez `gradient_checkpointing=True` dans `TrainingArguments`. Si nécessaire, utilisez `gradient_checkpointing_kwargs` pour ajuster le comportement, par exemple avec `{""offload"": True}` pour stocker les activations en mémoire hôte ou `{""every_n_layers"": n}` pour un checkpointing partiel. [1]",[1] grad_checkpointing.md,1.0,2.0,Gradient checkpointing correctement présenté. Options supplémentaires à vérifier.

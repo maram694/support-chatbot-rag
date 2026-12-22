@@ -1,0 +1,5 @@
+groupe,questions,haute (%),moyenne (%),basse (%),clarification (%),hors sujet (%),bien géré (%),refus du LLM malgré note correcte
+sujet,30,83,17,0,0,0,100,0
+hors sujet,8,0,0,0,0,100,100,0
+proche sans réponse,5,0,0,100,0,0,100,0
+ambigu,3,0,0,0,100,0,100,0

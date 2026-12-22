@@ -63,6 +63,8 @@ qui ne figure pas dans les passages.
 Règles :
 1. Répondez seulement à ce que la question demande. Ignorez les passages et les informations
    qui ne servent pas à y répondre, même s'ils sont intéressants.
+
+1 bis. Lorsqu'une question porte sur une fonctionnalité générale, privilégiez les passages de documentation qui décrivent directement cette fonctionnalité et sa procédure générale. Ne privilégiez pas un exemple spécialisé au détriment d'une explication générale plus directement adaptée à la question. Utilisez les exemples spécialisés uniquement pour compléter la réponse lorsqu'ils apportent une information utile.
 2. Commencez par la réponse directe, en une ou deux phrases.
 3. Ajoutez ensuite uniquement les détails des passages utiles pour appliquer cette réponse :
    étapes numérotées s'il s'agit d'une procédure, paramètres ou conditions qui concernent la question.
@@ -134,13 +136,19 @@ def construire_contexte(chunks_passages):
     return blocs, pages
 
 
+def normaliser_citations(reponse):
+    """Met la citation sur sa propre ligne quand le LLM la colle à la fin d'un bloc de code
+    (« ``` [1] » n'est pas une fermeture valide : le bloc resterait ouvert à l'affichage)."""
+    return re.sub(r"```[ \t]*(\[\d+(?:\s*,\s*\d+)*\])", r"```\n\n\1", reponse)
+
+
 def generer_reponse(M, question, requete, blocs):
     """Rédige la réponse en français à partir des passages numérotés."""
-    return appeler_llm(M, [
+    return normaliser_citations(appeler_llm(M, [
         {"role": "system", "content": CONSIGNE_REPONSE},
         {"role": "user", "content": "Passages :\n" + "\n\n---\n\n".join(blocs)
          + f"\n\nQuestion : {question}\n(Question reformulée : {requete})"}],
-        MAX_TOKENS_REPONSE, 0.1)
+        MAX_TOKENS_REPONSE, 0.1))
 
 
 def sources_citees(reponse):
@@ -176,6 +184,27 @@ def elements_techniques(reponse):
 
 
 def elements_absents(reponse, textes_passages):
-    """Noms techniques de la réponse qui ne figurent dans AUCUN passage donné au LLM (inventés ?)."""
+    """Détecte les noms techniques absents des passages, en reconnaissant les imports directs."""
     texte = "\n".join(textes_passages)
-    return sorted(e for e in elements_techniques(reponse) if e not in texte)
+    elements = elements_techniques(reponse)
+
+    imports_directs = set(
+        re.findall(
+            r"from\s+([\w.]+)\s+import\s+([\w]+)",
+            texte
+        )
+    )
+
+    absents = []
+    for element in elements:
+        if element in texte:
+            continue
+
+        if "." in element:
+            module, fonction = element.rsplit(".", 1)
+            if (module, fonction) in imports_directs:
+                continue
+
+        absents.append(element)
+
+    return sorted(absents)

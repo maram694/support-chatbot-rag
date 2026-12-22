@@ -1,0 +1,5 @@
+,Hit@5 (%),MRR,Passages hors sujet (%)
+Sens seul (FAISS),100.0,0.84,44.7
+Mots seuls (BM25),80.0,0.53,66.7
+Hybride (FAISS + BM25),93.3,0.81,54.7
+Hybride + reranking,96.7,0.86,39.3

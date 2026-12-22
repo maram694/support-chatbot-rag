@@ -1,0 +1,11 @@
+{
+  "empreinte_du_code": "05aa29ddddab",
+  "date": "2026-12-22 09:00",
+  "seuil_haut": 6.0,
+  "seuil_bas": 4.0,
+  "k_candidats": 30,
+  "k_final": 5,
+  "ecart_passages": 1.5,
+  "reranker": "Qwen/Qwen3-Reranker-0.6B",
+  "llm": "nvidia/nemotron-3.5-lightning-30b-a3b"
+}

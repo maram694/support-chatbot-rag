@@ -90,8 +90,8 @@ MAX_TOKENS_REPONSE = 700    # une réponse ciblée tient largement dedans
 # absentes de la documentation <= -1,0. Les seuils sont placés à égale distance de ces deux groupes.
 # Valeurs PROVISOIRES : à confirmer avec evaluation.calibrer_seuils() (13 questions hors périmètre
 # mesurées directement, sans passer par le LLM) puis avec le balayage de seuils.
-SEUIL_HAUT = 4.1
-SEUIL_BAS = 4.1
+SEUIL_HAUT = 6.0
+SEUIL_BAS = 4.0
 
 
 def charger_config():
