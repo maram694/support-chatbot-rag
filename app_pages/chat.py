@@ -21,13 +21,16 @@ QUESTIONS_EXEMPLES = [
 @st.cache_resource(show_spinner="Chargement des index et des modèles (première fois seulement)...")
 def moteur():
     """Charge le moteur RAG une seule fois (index, modèle d'embeddings, client LLM)."""
+    # Le cache Streamlit évite de reconstruire les index coûteux à chaque rerender.
     return charger_moteur()
 
 
 def heure(texte_iso):
+    # Affiche uniquement l'heure afin de garder les timestamps lisibles dans l'interface.
     return texte_iso[11:16] if texte_iso and len(texte_iso) >= 16 else ""
 
 def entete():
+    # Présente le titre de la page et les indicateurs globaux de qualité.
     st.markdown("""
     <div class="badge-rag">⚡ RAG intelligent • Réponses fiables et sourcées</div>
     <div class="titre">Assistant de <span>Support Technique</span></div>
@@ -47,6 +50,7 @@ def entete():
     </div>""", unsafe_allow_html=True)
 
 def afficher_sources(meta):
+    # N'affiche les sources que lorsqu'au moins une référence a été retournée.
     if meta.get("sources"):
         liens = "".join(f"<div>• <a href='{s['url']}' target='_blank'>{s['titre']}</a> "
                         f"<span style='color:#8f97c0'>[{s['n']}] {s['doc_id']}</span></div>"
@@ -58,6 +62,7 @@ def message_assistant(m):
     with st.chat_message("assistant", avatar="🤖"):
         st.markdown(m["content"])
         afficher_sources(meta)
+        # Le niveau de confiance est traduit en libellé et complété par la note du reranker.
         note = "" if meta["note"] is None else f" · note {meta['note']:.2f}"
         libelles = {"haute": "✔ Confiance haute", "moyenne": "⚠ Confiance moyenne",
                     "basse": "✖ Confiance basse", "clarification": "❓ Précision demandée",
@@ -70,6 +75,7 @@ def panneau_droit(dernier):
     """Colonne de droite : passages retrouvés, avis, escalade, historique récent."""
     meta = dernier["meta"] if dernier else None
     passages = meta["passages"] if meta else []
+    # Convertit les passages retrouvés en cartes cliquables vers leur documentation.
     if passages:
         lignes = "".join(
             f"<div class='passage'><div class='num'>{i}</div><div><div class='t'>"
@@ -82,6 +88,7 @@ def panneau_droit(dernier):
                 f"</h4>{lignes}</div>", unsafe_allow_html=True)
 
     if meta:
+        # Les avis sont prioritaires sur les réponses incertaines ou déjà escaladées.
         incertain = meta["confiance"] in ("moyenne", "basse") or meta["escalade"]
         st.markdown(f"<div class='panneau {'alerte' if incertain else ''}'><h4>"
                     f"{'⚠️ Réponse incertaine ?' if incertain else 'Cette réponse vous aide ?'}</h4>"
@@ -90,6 +97,7 @@ def panneau_droit(dernier):
         c1, c2 = st.columns(2)
         for colonne, avis, libelle in ((c1, "oui", "👍 Oui"), (c2, "non", "👎 Non")):
             if colonne.button(libelle, key=f"avis_{avis}_{dernier['id']}"):
+                # Enregistre un retour utilisateur associé à la question courante.
                 ecrire_jsonl(CHEMIN_RETOURS, {
                     "date": maintenant().isoformat(timespec="seconds"), "session": st.session_state.session,
                     "question": meta["question"], "note": meta["note"], "avis": avis})
@@ -103,6 +111,7 @@ def panneau_droit(dernier):
             st.rerun()
 
     recents, vus = [], set()
+    # Parcourt les logs du plus récent au plus ancien pour garder une conversation par session.
     for l in reversed(lire_jsonl(CHEMIN_LOG, tolerant=True)):
         if l.get("session") not in vus:
             vus.add(l.get("session"))
@@ -121,6 +130,7 @@ def page_chat():
     colonne_chat, colonne_droite = st.columns([2.15, 1], gap="large")
 
     with colonne_chat:
+        # Propose des questions de démarrage uniquement quand l'historique est vide.
         if not st.session_state.messages:
             st.markdown("<div class='accueil'><div class='gros'>👋 Bonjour ! Comment puis-je vous aider ?</div>"
                         "Essayez l'une de ces questions :</div>", unsafe_allow_html=True)
@@ -144,6 +154,7 @@ def page_chat():
     question = st.chat_input("Posez votre question sur Transformers...") or st.session_state.pop(
         "question_suggeree", None)
     if question:
+        # Conserve l'historique de conversation sous une forme adaptée au pipeline RAG.
         historique = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages]
         st.session_state.messages.append({"role": "user", "content": question,
                                           "heure": maintenant().strftime("%H:%M")})
