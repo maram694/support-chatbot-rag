@@ -1,4 +1,4 @@
-"""Confiance, escalade vers un humain, tickets et journal des requêtes.
+"""Confiance, escalade vers un humain, tickets et journal des requêtes."""
 
 
 # Gestion des dates et des heures
